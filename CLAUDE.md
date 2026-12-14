@@ -10,7 +10,7 @@ Portfolio and business platform for **visualrif.com** (Arif Tariq / VISUALRIF, m
 
 | Layer | Target | Status |
 |---|---|---|
-| Frontend | Next.js (App Router) + React + TypeScript + Tailwind CSS v4 | Next.js 16.3.7, React 19.3, TypeScript strict, Tailwind 4 — live on `main` since 2026-10-01 |
+| Frontend | Next.js (App Router) + React + TypeScript + Tailwind CSS v4 | Next.js 16.4.6, React 19.3, TypeScript strict, Tailwind 4 — live on `main` since 2026-10-01 |
 | CMS | Sanity (content, case studies, SEO fields, Visual Editing) | Phase 2A on `next-migration`: schemas, embedded Studio at `/studio`, client/fetch/image helpers, signed revalidation webhook. Only the homepage About gallery reads from Sanity (falls back to built-in slides); all other content is still hard-coded in TSX |
 | CRM | Attio (people, companies, leads, deals, pipeline) | Not started |
 | Email | Resend (transactional) | Not started |
