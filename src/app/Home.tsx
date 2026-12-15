@@ -11,6 +11,7 @@ import { Footer } from './components/Footer';
 import { usePageTransition } from './components/transition/PageTransition';
 import { RevealText } from './components/motion/RevealText';
 import { FadeIn } from './components/motion/FadeIn';
+import { Approach } from './components/home/Approach';
 
 import imgRectangle38 from "@/assets/b8c8dbffb5b4ba3cd7cb9b2c07d4487ef732895c.webp";
 import imgAboutLandscape from "../imports/about-landscape.webp";
@@ -396,6 +397,8 @@ export default function Home({ aboutGallery = ABOUT_GALLERY }: { aboutGallery?: 
           <ProjectCategory title="3D DESIGN" blurb="Experimental 3D & spatial visual work" projects={projects.design3d} className="mb-32 md:mb-48" theme="light" />
         </section>
 
+        <Approach />
+
         {/* Expanding Image Section */}
         <section className="flex justify-center items-center pb-32 md:pb-48 relative min-h-screen">
           <motion.div
@@ -528,9 +531,9 @@ function ProjectCategory({ title, projects, className = "", theme = "dark", blur
         {blurb && <p className="font-['Rajdhani',sans-serif] font-medium text-[11px] md:text-[13px] tracking-[0.3em] uppercase text-gray-500 text-center max-w-xl mx-auto mb-12">{blurb}</p>}
         <div className="flex flex-col gap-4">
           <ProjectCard project={full} className="w-full h-[400px] md:h-[600px]" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:h-[600px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 md:grid-rows-1 gap-4 md:h-[600px]">
             <ProjectCard project={tall} className="h-[400px] md:h-full" />
-            <div className="grid grid-rows-2 gap-4 h-[600px] md:h-full">
+            <div className="grid grid-rows-2 gap-4 h-[600px] md:h-full min-h-0">
               {quarters.map((q, i) => (
                 <ProjectCard key={i} project={q} className="h-full" />
               ))}
