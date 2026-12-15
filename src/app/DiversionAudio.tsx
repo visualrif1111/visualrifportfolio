@@ -17,6 +17,16 @@ import {
   ImageGrid,
   PullQuote,
 } from './components/case-study';
+import { BrandGuidelines } from './components/brand/BrandGuidelines';
+import { ConceptRoutes, type ConceptRoute } from './components/brand/ConceptRoutes';
+import { Provenance } from './components/brand/Provenance';
+import { DIVERSION_GUIDE } from './data/brands/diversionAudio';
+import imgRouteVinyl from "../imports/DiversionAudio-guidelines/development-p7.webp";
+import imgRouteMaze from "../imports/DiversionAudio-guidelines/development-p8.webp";
+import imgRouteFrame from "../imports/DiversionAudio-guidelines/development-p10.webp";
+import imgLockups from "../imports/DiversionAudio-guidelines/development-p11.webp";
+import imgColourTests from "../imports/DiversionAudio-guidelines/colour-tests.webp";
+import imgMonogram from "../imports/DiversionAudio-guidelines/monogram-dvs-mask.png";
 
 import imgRectangle27 from "../imports/DiversionAudio-1/82019337c3dff09841830a3fa0ba6c5e55de196b.png";
 import imgRectangle57 from "../imports/DiversionAudio-1/3fe3922f60833b9ba1cf7cd8812a91efdf3d0bab.png";
@@ -28,7 +38,6 @@ import imgRectangle55 from "../imports/DiversionAudio-1/f369d6138af05cf72401ad4f
 import imgRectangle28 from "../imports/DiversionAudio-1/4d3fe7c2d7009b5057a44c289f035da551702aae.png";
 import imgRectangle58 from "../imports/DiversionAudio-1/46e040575cfd8d0ce4379b32f2e256e4514bc1e2.png";
 import imgRectangle61 from "../imports/DiversionAudio-1/55a6d92750fa4e9c539aef866a61b49795c3764d.png";
-import imgRectangle29 from "../imports/DiversionAudio-1/a2760cfb08269773ee991b494375d77bcbdf5e1a.png";
 import imgRectangle59 from "../imports/DiversionAudio-1/43ab9786cf9454826b7e3c085d132a1b42c50b82.png";
 import imgRectangle62 from "../imports/DiversionAudio-1/603813e41eb2b7ed705e78ff58a74464b9e4bd06.png";
 import imgRectangle34 from "../imports/DiversionAudio-4/19c5a640c9e29697cb9cbc71687502f5fbe08a50.webp";
@@ -67,7 +76,7 @@ const DIVERSION_GALLERY: GalleryImage[] = [
   { src: imgRectangle80, alt: 'Man in Orange Shirt' },
   { src: imgRectangle27, alt: 'Inspiration Shape 1' },
   { src: imgRectangle28, alt: 'Inspiration Shape 2' },
-  { src: imgRectangle29, alt: 'Inspiration Shape 3' },
+  { src: imgColourTests, alt: 'Original 2024 colour tests — amber, yellow, white and black' },
   { src: imgRectangle57, alt: 'Experimentation Path' },
   { src: imgRectangle58, alt: 'Experimentation Cross' },
   { src: imgRectangle59, alt: 'Experimentation Complex' },
@@ -81,7 +90,48 @@ const DIVERSION_GALLERY: GalleryImage[] = [
   { src: imgRectangle53, alt: 'Event Photo 2' },
   { src: imgRectangle54, alt: 'Event Photo 3' },
   { src: imgRectangle55, alt: 'Event Photo 4' },
+  { src: imgRouteVinyl, alt: 'Route A — Diversion Audio with a vinyl emblem, on white and black' },
+  { src: imgRouteMaze, alt: 'Route B — octagonal maze emblem with a light wordmark' },
+  { src: imgRouteFrame, alt: 'Route C — the framed Diversion wordmark with the DVS monogram' },
+  { src: imgLockups, alt: 'Stacked lock-ups of the wordmark with the DVS and DV monograms' },
 ];
+
+const ROUTES: ConceptRoute[] = [
+  {
+    id: 'vinyl',
+    label: 'Route A',
+    status: 'Set aside',
+    title: 'Vinyl emblem',
+    image: imgRouteVinyl,
+    alt: 'Route A — Diversion Audio with a vinyl emblem, on white and black',
+    light: true,
+    kind: 'original',
+    record: 'An emblem built from a record and interlocking loops above a set “Diversion Audio” name, tested on white and black. A badge-led approach, closer to a conventional label mark.',
+  },
+  {
+    id: 'maze',
+    label: 'Route B',
+    status: 'Set aside',
+    title: 'Octagon maze',
+    image: imgRouteMaze,
+    alt: 'Route B — octagonal maze emblem with a light wordmark',
+    light: true,
+    kind: 'original',
+    record: 'The most complex route: a maze of paths converging on a record, inside an octagon, with arrows pointing inward. It carried the “redirection” idea literally, and was tested on yellow and black.',
+  },
+  {
+    id: 'frame',
+    label: 'Route C',
+    status: 'Selected',
+    title: 'Framed wordmark',
+    image: imgRouteFrame,
+    alt: 'Route C — the framed Diversion wordmark with the DVS monogram',
+    light: true,
+    kind: 'original',
+    record: 'The idea moved out of an emblem and into the lettering itself: a chevron breaking the frame and a hook turning back. This is the simpler, more adaptable outcome the identity was refined towards, with DVS as a compact monogram.',
+  },
+];
+
 
 const INSPIRATION_LOGOS = [
   imgQ9WBmv, imgWmSe6X, imgGLl5Y0, imgPAw4Ua,
@@ -211,41 +261,71 @@ export default function DiversionAudio() {
         </FadeIn>
       </Section>
 
-      {/* ── 05 · Creative process — inspiration ── */}
-      <Section width="narrow" pad="default">
-        <SectionHeader
-          eyebrow="05 — Creative Process"
-          title="Inspiration"
-          lead="Bold, minimal reference marks that shaped the direction of the identity."
-          align="center"
-          className="mb-10 md:mb-14"
-        />
-        <FadeIn className="w-full bg-white rounded-[24px] p-8 md:p-16 shadow-2xl flex flex-col justify-center items-center gap-10 md:gap-16 max-w-4xl mx-auto mb-12">
-          <div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-10 w-full px-2">
-            {INSPIRATION_LOGOS.slice(0, 5).map((logo, i) => (
-              <img key={i} src={logo} alt={`Inspiration logo ${i + 1}`} loading="lazy" className="h-16 md:h-24 w-auto object-contain mix-blend-multiply" />
-            ))}
+      {/* ── 05 · Moodboard & direction ── */}
+      <Section width="wide" pad="default" border="top">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 mb-12 md:mb-16">
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <SectionHeader eyebrow="05 — Creative Direction" title="Moodboard" />
+            <Provenance kind="retrospective">Assembled in 2026 from the original 2024 research</Provenance>
           </div>
-          <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-8 w-full px-2">
-            {INSPIRATION_LOGOS.slice(5).map((logo, i) => (
-              <img key={i + 5} src={logo} alt={`Inspiration logo ${i + 6}`} loading="lazy" className="h-8 md:h-12 w-auto object-contain mix-blend-multiply" />
-            ))}
-          </div>
-        </FadeIn>
-        <div className="max-w-4xl mx-auto">
-          <ImageGrid
-            cols={3}
-            rounded="2xl"
-            items={[imgRectangle27, imgRectangle28, imgRectangle29].map((src, i) => ({
-              src,
-              alt: `Inspiration shape ${i + 1}`,
-              onClick: () => openAt(5 + i),
-              frameClassName: 'aspect-square',
-              imgClassName: 'w-full h-full object-cover',
-            }))}
-          />
-          <p className={`${CAPTION} text-center mt-4`}>Mood & shape studies</p>
+          <FadeIn className="lg:col-span-7">
+            <div className={BODY}>
+              <p>The research boards collected the marks the audience already lives with — labels, promoters and media brands from across Drum &amp; Bass. Brought together, they show a shared visual language: heavy geometric lettering, a single colour at full strength, and symbols built from arrows and circles. Diversion needed to sit comfortably in that company and still be its own.</p>
+            </div>
+          </FadeIn>
         </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
+          {/* Scene references */}
+          <figure className="md:col-span-7 md:row-span-2 flex flex-col gap-3">
+            <FadeIn className="w-full h-full bg-white rounded-[16px] md:rounded-[24px] p-6 md:p-12 flex flex-col justify-center items-center gap-8 md:gap-12">
+              <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-8 w-full">
+                {INSPIRATION_LOGOS.slice(0, 5).map((logo, i) => (
+                  <img key={i} src={logo} alt={`Scene reference ${i + 1}`} loading="lazy" className="h-12 md:h-20 w-auto object-contain mix-blend-multiply" />
+                ))}
+              </div>
+              <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-6 w-full">
+                {INSPIRATION_LOGOS.slice(5).map((logo, i) => (
+                  <img key={i + 5} src={logo} alt={`Scene reference ${i + 6}`} loading="lazy" className="h-7 md:h-10 w-auto object-contain mix-blend-multiply" />
+                ))}
+              </div>
+            </FadeIn>
+            <figcaption className={CAPTION}>Typography &amp; graphic language — scene references, © their respective owners</figcaption>
+          </figure>
+
+          {/* Colour exploration */}
+          <figure className="md:col-span-5 flex flex-col gap-3">
+            <Figure src={imgColourTests} alt="Original 2024 colour tests — amber, yellow, white and black" onClick={() => openAt(7)} rounded="2xl" frameClassName="bg-white p-4 md:p-6" imgClassName="w-full h-auto object-contain" />
+            <figcaption className="flex flex-col gap-2">
+              <span className={CAPTION}>Colour exploration — original tests</span>
+              <Provenance kind="original" />
+            </figcaption>
+          </figure>
+
+          {/* Shape studies */}
+          <figure className="md:col-span-5 flex flex-col gap-3">
+            <div className="grid grid-cols-2 gap-4">
+              {[imgRectangle27, imgRectangle28].map((src, i) => (
+                <Figure key={i} src={src} alt={`Shape study ${i + 1}`} onClick={() => openAt(5 + i)} rounded="2xl" frameClassName="aspect-square bg-white" imgClassName="w-full h-full object-cover" />
+              ))}
+            </div>
+            <figcaption className={CAPTION}>Graphic language — arrows, convergence, direction</figcaption>
+          </figure>
+        </div>
+
+        <dl className="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-gray-800 border border-gray-800">
+          {[
+            ['Typography', 'Heavy, geometric and cut — lettering that behaves like a symbol.'],
+            ['Colour', 'Black plus one loud colour. Amber, lemon, white and black were tested on the logo.'],
+            ['Graphic language', 'Arrows and chevrons for movement: things converging, turning and breaking out.'],
+            ['Culture', 'Rave signage, festival flags and booth fascias — it has to read in haze and at distance.'],
+          ].map(([term, desc]) => (
+            <div key={term} className="bg-[#050808] p-6 md:p-8 flex flex-col gap-3">
+              <dt className="font-['Rajdhani',sans-serif] font-semibold uppercase text-[11px] tracking-[0.38em] text-[#50C1BA]">{term}</dt>
+              <dd className="font-['Lato',sans-serif] font-light text-[15px] md:text-[16px] leading-[1.6] text-gray-300">{desc}</dd>
+            </div>
+          ))}
+        </dl>
       </Section>
 
       {/* ── 06 · Iteration — experimentation ── */}
@@ -272,15 +352,52 @@ export default function DiversionAudio() {
         </div>
       </Section>
 
-      {/* ── 07 · Final outcome ── */}
+      {/* ── 07 · Concept routes ── */}
+      <Section width="wide" pad="default" border="top">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 mb-10 md:mb-14">
+          <div className="lg:col-span-5">
+            <SectionHeader eyebrow="07 — Concept Development" title="Three Routes" />
+          </div>
+          <FadeIn className="lg:col-span-7">
+            <div className={BODY}>
+              <p>Pages from the original Illustrator development file, May 2024. Two emblem-led routes came first; the identity was then refined into a single framed wordmark. Use the arrow keys to move between routes, and select an artboard to inspect it full screen.</p>
+            </div>
+          </FadeIn>
+        </div>
+        <ConceptRoutes routes={ROUTES} onInspect={i => openAt(21 + i)} />
+      </Section>
+
+      {/* ── 08 · Final outcome ── */}
       <Section width="narrow" pad="default" border="top">
-        <SectionHeader eyebrow="07 — Final Outcome" title="The Mark" align="center" className="mb-10 md:mb-14" />
+        <SectionHeader eyebrow="08 — Final Outcome" title="The Mark" align="center" className="mb-10 md:mb-14" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 max-w-4xl mx-auto">
           <Figure src={imgRectangle67} alt="Final Yellow Logo" onClick={() => openAt(14)} rounded="2xl" imgClassName="w-full h-auto object-cover min-h-[300px]" />
           <Figure src={imgRectangle66} alt="Final Black Logo" onClick={() => openAt(15)} rounded="2xl" imgClassName="w-full h-auto object-cover min-h-[300px]" />
         </div>
         <p className={`${CAPTION} text-center mt-6`}>Final logo — yellow & black variations</p>
+
+        <div className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center max-w-5xl mx-auto">
+          <div className="md:col-span-5 flex flex-col gap-4">
+            <p className={CAPTION}>Secondary mark</p>
+            <h3 className="font-['Barlow',sans-serif] font-medium uppercase text-[20px] md:text-[24px] tracking-[0.2em] text-white">DVS monogram</h3>
+            <p className="font-['Lato',sans-serif] font-light text-[16px] leading-[1.65] text-gray-300">A compact monogram drawn from the same chevron geometry, with a two-letter DV cut and stacked lock-ups for square and small formats.</p>
+            <Provenance kind="original" />
+          </div>
+          <div className="md:col-span-7 grid grid-cols-2 gap-4">
+            <div className="rounded-[16px] md:rounded-[24px] bg-black border border-gray-800 aspect-square flex items-center justify-center p-10">
+              <div
+                role="img"
+                aria-label="DVS monogram in amber"
+                className="w-full"
+                style={{ aspectRatio: '1220 / 505', backgroundColor: '#FFBA00', WebkitMaskImage: `url(${imgMonogram})`, maskImage: `url(${imgMonogram})`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat' }}
+              />
+            </div>
+            <Figure src={imgLockups} alt="Stacked lock-ups of the wordmark with the DVS and DV monograms" onClick={() => openAt(24)} rounded="2xl" frameClassName="aspect-square bg-white" imgClassName="w-full h-full object-contain p-4" />
+          </div>
+        </div>
       </Section>
+
+      <BrandGuidelines guide={DIVERSION_GUIDE} eyebrow="09 — Brand System" />
 
       {/* ── 08 · Reflection ── */}
       <Section pad="default" border="top">
@@ -295,7 +412,7 @@ export default function DiversionAudio() {
             </FadeIn>
           }
         >
-          <SectionHeader eyebrow="08 — Reflection" title="Breakdown" />
+          <SectionHeader eyebrow="10 — Reflection" title="Breakdown" />
         </EditorialSplit>
       </Section>
 
