@@ -17,6 +17,7 @@ import {
   ImageGrid,
   PullQuote,
   DeliverablesList,
+  ProjectRole,
 } from './components/case-study';
 
 import imgMoncksStylingSheetDesktop11 from "../imports/MoncksOfDoverStreet-1-1/b91a303b82e44b4121ec4b0626f4484f071c09c4.webp";
@@ -232,6 +233,18 @@ export default function MoncksOfDoverStreet() {
           </div>
         </EditorialSplit>
       </Section>
+
+      <ProjectRole
+        eyebrow="Role & Collaboration"
+        fields={[
+          { label: 'My role', value: 'Designer within the Verb Brands agency team' },
+          { label: 'My responsibilities', value: ['Research from the supplied sitemap, functional specification, brand guidelines and interior references', 'Creative direction for the website', 'UX/UI design of the page templates and design system'] },
+          { label: 'Team collaboration', value: 'Worked closely with senior creatives and developers at Verb Brands. Brand guidelines and interior references were supplied to the agency.' },
+          { label: 'Tools', value: ['Sketch', 'Adobe Creative Cloud', 'Zeplin & Jira for design handoff'] },
+          { label: 'Deliverables', value: ['Brochure website design', 'Reservation journey'] },
+          { label: 'Outcome', value: 'Designed and delivered within a one-month timeframe with a £12,000 production budget.' },
+        ]}
+      />
 
       <NextProject />
 

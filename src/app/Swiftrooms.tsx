@@ -24,6 +24,7 @@ import {
   FactGrid,
   StatGrid,
   DeliverablesList,
+  ProjectRole,
 } from './components/case-study';
 
 import imgImage3 from "../imports/Visualrif-1/32b71aec4774900729dbc80c4acd99f7a5314c6a.png";
@@ -1158,6 +1159,17 @@ export default function Swiftrooms() {
           </div>
         </EditorialSplit>
       </Section>
+
+      <ProjectRole
+        eyebrow="Role & Collaboration"
+        fields={[
+          { label: 'My role', value: 'Freelance UX/UI designer and front-end developer' },
+          { label: 'My responsibilities', value: ['UX strategy, sitemap and functional specifications', 'Wireframes and content document for every page', 'UI system and responsive design', 'Front-end build and CMS architecture', 'Get Free Quote and Book Showroom enquiry flows'] },
+          { label: 'Team collaboration', value: 'Took over a landing page already in development, and worked with a Swiftrooms director on direction. Photography was supplied by the Swiftrooms team.' },
+          { label: 'Tools', value: ['Figma & Figma Make', 'Adobe Illustrator', 'Midjourney', 'Next.js, React & Tailwind CSS', 'Sanity & Vercel'] },
+          { label: 'Deliverables', value: ['Campaign landing page', 'Wireframe and content document', 'Platform design and build'] },
+        ]}
+      />
 
       <NextProject />
 

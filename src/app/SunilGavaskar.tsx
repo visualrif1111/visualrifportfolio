@@ -16,6 +16,7 @@ import {
   FeatureImage,
   ImageGrid,
   PullQuote,
+  ProjectRole,
 } from './components/case-study';
 
 import imgRectangle43 from "../imports/SunilGavaskarProject/42100d4cb5e89bf24572cb5cf967dfb41d47179e.webp";
@@ -270,6 +271,17 @@ export default function SunilGavaskar() {
           }))}
         />
       </Section>
+
+      <ProjectRole
+        eyebrow="Role & Collaboration"
+        fields={[
+          { label: 'My role', value: 'Freelance digital designer' },
+          { label: 'My responsibilities', value: ['Research and mind mapping of the Web3 audience and visual direction', 'Wireframes and website UX/UI design', 'Presentation of the NFT collections — The Emblems, The Moments and the Hall of Fame', 'Social media campaign assets'] },
+          { label: 'Tools', value: ['Adobe XD', 'Adobe Illustrator', 'Adobe Photoshop'] },
+          { label: 'Deliverables', value: ['Website design', 'NFT collection pages', 'Social media campaign artwork'] },
+          { label: 'Timeframe', value: 'A two-week design sprint.' },
+        ]}
+      />
 
       <NextProject />
 
