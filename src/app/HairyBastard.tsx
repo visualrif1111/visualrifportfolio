@@ -36,6 +36,13 @@ import imgSpotUVFront         from "../imports/HairyBastard/spot-uv-front.jpg";
 import imgCollage             from "../imports/HairyBastard/collage.webp";
 import imgCardFlat            from "../imports/HairyBastard/card-flat.png";
 import imgSpotUVClose         from "../imports/HairyBastard/spot-uv-close.jpg";
+import imgSketches            from "../imports/HairyBastard/sketches-photo.webp";
+import imgInitialConcept      from "../imports/HairyBastard/image-1.png";
+import imgPortraitArtwork     from "../imports/HairyBastard/route-portrait-print-artwork.webp";
+import imgSpotUVLayer         from "../imports/HairyBastard/card-front-pink.png";
+import imgCardBack            from "../imports/HairyBastard/card-back-landscape.png";
+import { ConceptRoutes, type ConceptRoute } from './components/brand/ConceptRoutes';
+import { Provenance } from './components/brand/Provenance';
 
 const THB_GALLERY: GalleryImage[] = [
   { src: imgHero,                alt: 'Final Business Card — Spot UV Gold' },          // 0
@@ -56,7 +63,48 @@ const THB_GALLERY: GalleryImage[] = [
   { src: imgCollage,             alt: 'Project Collage — Process Overview' },         // 15
   { src: imgCardFlat,            alt: 'Final Card — Front and Back' },                // 16
   { src: imgSpotUVClose,         alt: 'Spot UV Card — Close-up' },                   // 17
+  { src: imgSketches,            alt: 'Original sketches and printed map studies' },  // 18
+  { src: imgInitialConcept,      alt: 'Route A — initial concept board' },            // 19
+  { src: imgPortraitArtwork,     alt: 'Route B — portrait card artwork, front and back' }, // 20
+  { src: imgCardFrontOrangeA,    alt: 'Route C — landscape card with the Brick Lane map strip' }, // 21
+  { src: imgSpotUVLayer,         alt: 'Card front — spot UV separation shown in magenta' }, // 22
+  { src: imgCardBack,            alt: 'Card reverse — contact details' },             // 23
 ];
+
+const ROUTES: ConceptRoute[] = [
+  {
+    id: 'initial',
+    label: 'Route A',
+    status: 'Explored',
+    title: 'Initial concept',
+    image: imgInitialConcept,
+    alt: 'Route A — initial concept board',
+    kind: 'original',
+    record: 'The first board paired the head silhouette with a full-bleed historic street map, and tested the head itself filled with map detail. It established the two ingredients every later route kept: the silhouette and Brick Lane.',
+  },
+  {
+    id: 'portrait',
+    label: 'Route B',
+    status: 'Explored',
+    title: 'Portrait map-head',
+    image: imgPortraitArtwork,
+    alt: 'Route B — portrait card artwork, front and back',
+    light: true,
+    kind: 'original',
+    record: 'A portrait card with the head drawn entirely from street lettering in copper on charcoal, and a map-textured reverse. Exported as print artwork in January 2018, during development.',
+  },
+  {
+    id: 'landscape',
+    label: 'Route C',
+    status: 'Selected',
+    title: 'Landscape map strip',
+    image: imgCardFrontOrangeA,
+    alt: 'Route C — landscape card with the Brick Lane map strip',
+    kind: 'original',
+    record: 'The map moved into a vertical strip of the real streets around the shop — Brick Lane, Hanbury Street, Fournier Street — with a clean white silhouette breaking out of it. This is the direction that went to print with spot UV.',
+  },
+];
+
 
 const BODY = "font-['Lato',sans-serif] font-light text-[16px] md:text-[17px] leading-[1.6] tracking-[0.05em] text-gray-300 space-y-4";
 
@@ -171,9 +219,31 @@ export default function HairyBastard() {
         </PullQuote>
       </Section>
 
-      {/* ── 04 · Creative process — development ── */}
+      {/* ── 04 · Sketches & routes ── */}
+      <Section width="wide" pad="default" border="top">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end mb-10 md:mb-14">
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <SectionHeader eyebrow="04 — Concept Development" title="Sketches & Routes" />
+            <FadeIn>
+              <div className={BODY}>
+                <p>The work started on paper: thumbnail layouts testing where the silhouette, the name and the map should sit on a card, next to printed map crops of the streets around the shop. Three routes followed in Illustrator.</p>
+              </div>
+            </FadeIn>
+          </div>
+          <figure className="lg:col-span-7 flex flex-col gap-3">
+            <Figure src={imgSketches} alt="Original sketches and printed map studies" onClick={() => openAt(18)} rounded="2xl" imgClassName="w-full h-auto object-cover" />
+            <figcaption className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <span className="font-['Rajdhani',sans-serif] font-medium text-[11px] md:text-[13px] tracking-[0.3em] uppercase text-gray-500">Thumbnail sketches &amp; map studies, 2018</span>
+              <Provenance kind="original" />
+            </figcaption>
+          </figure>
+        </div>
+        <ConceptRoutes routes={ROUTES} onInspect={i => openAt(19 + i)} />
+      </Section>
+
+      {/* ── 05 · Creative process — development ── */}
       <Section pad="default" border="top">
-        <SectionHeader eyebrow="04 — Creative Process" title="Development · Stage 1" lead="Studying the map detail and testing it across early card iterations." className="mb-10 md:mb-14 max-w-2xl" />
+        <SectionHeader eyebrow="05 — Refinement" title="Development · Stage 1" lead="Studying the map detail and testing it across early card iterations." className="mb-10 md:mb-14 max-w-2xl" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 md:mb-6" data-cursor="view">
           <Figure src={imgDev1Maps} alt="Map Studies" onClick={() => openAt(10)} rounded="lg" imgClassName="w-full h-auto object-cover" />
           <Figure src={imgDev1CardB} alt="Card Iteration" onClick={() => openAt(11)} rounded="lg" imgClassName="w-full h-auto object-cover" />
@@ -186,16 +256,45 @@ export default function HairyBastard() {
         <FeatureImage src={imgDev2Patterns} alt="Map Patterns" onClick={() => openAt(13)} rounded="lg" className="max-w-2xl mx-auto" />
       </Section>
 
-      {/* ── 05 · Execution — spot UV ── */}
+      {/* ── 06 · Execution — spot UV ── */}
       <Section pad="default" border="top">
-        <SectionHeader eyebrow="05 — Execution" title="Spot UV" lead="A glossy UV lacquer lifts the map pattern off the matte charcoal base — quality you can feel." align="center" className="mb-10 md:mb-14" />
+        <SectionHeader eyebrow="06 — Execution" title="Spot UV" lead="A glossy UV lacquer lifts the map pattern off the matte charcoal base — quality you can feel." align="center" className="mb-10 md:mb-14" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl mx-auto" data-cursor="view">
           <Figure src={imgSpotUVFront} alt="Spot UV Card — Front" onClick={() => openAt(14)} rounded="lg" imgClassName="w-full h-auto object-cover" />
           <Figure src={imgSpotUVClose} alt="Spot UV Card — Close-up" onClick={() => openAt(17)} rounded="lg" imgClassName="w-full h-auto object-cover" />
         </div>
       </Section>
 
-      {/* ── 06 · Reflection ── */}
+      {/* ── 07 · Print artwork ── */}
+      <Section width="wide" pad="default" border="top">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 mb-10 md:mb-14">
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <SectionHeader eyebrow="07 — Production" title="Print Artwork" />
+            <Provenance kind="original">Flat artwork from the original files</Provenance>
+          </div>
+          <FadeIn className="lg:col-span-7">
+            <div className={BODY}>
+              <p>Artwork was prepared for print as separate layers. The colour layer carries the charcoal ground, copper map strip and white silhouette; the spot UV separation — shown in magenta on the proofing board — marks only the street map, so the gloss sits exactly on Brick Lane and nowhere else.</p>
+            </div>
+          </FadeIn>
+        </div>
+        <PrintLayers onInspect={openAt} />
+        <dl className="mt-12 md:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-px bg-gray-800 border border-gray-800">
+          {[
+            ['Format', 'Business card · landscape'],
+            ['Source artwork', 'Adobe Illustrator, 2018'],
+            ['Separations', 'Colour layer + spot UV layer'],
+            ['Finish', 'Spot UV on the map strip'],
+          ].map(([term, desc]) => (
+            <div key={term} className="bg-[#050808] p-5 md:p-7 flex flex-col gap-2">
+              <dt className="font-['Rajdhani',sans-serif] font-semibold uppercase text-[11px] tracking-[0.38em] text-[#50C1BA]">{term}</dt>
+              <dd className="font-['Lato',sans-serif] font-light text-[15px] md:text-[16px] leading-[1.5] text-gray-200">{desc}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      {/* ── 08 · Reflection ── */}
       <Section pad="default" border="top">
         <EditorialSplit
           ratio="4/8"
@@ -213,7 +312,7 @@ export default function HairyBastard() {
             </FadeIn>
           }
         >
-          <SectionHeader eyebrow="06 — Reflection" title="Breakdown" />
+          <SectionHeader eyebrow="08 — Reflection" title="Breakdown" />
         </EditorialSplit>
       </Section>
 
@@ -224,7 +323,7 @@ export default function HairyBastard() {
 
       {/* ── 07 · Final outcome ── */}
       <Section pad="default" border="top">
-        <SectionHeader eyebrow="07 — Final Outcome" title="The Card" className="mb-10 md:mb-14" />
+        <SectionHeader eyebrow="09 — Final Outcome" title="The Card" className="mb-10 md:mb-14" />
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-4" data-cursor="view">
           <div className="flex flex-col gap-4">
             <Figure src={imgCardsStanding} alt="Final Printed Business Cards" onClick={() => openAt(3)} rounded="lg" imgClassName="w-full h-auto object-cover" />
@@ -244,5 +343,41 @@ export default function HairyBastard() {
         onClose={() => setLightboxOpen(false)}
       />
     </CaseStudyShell>
+  );
+}
+
+const LAYERS = [
+  { id: 'colour', label: 'Colour layer', src: imgCardFrontOrangeA, alt: 'Card front — colour artwork', index: 9 },
+  { id: 'uv', label: 'Spot UV separation', src: imgSpotUVLayer, alt: 'Card front — spot UV separation shown in magenta', index: 22 },
+  { id: 'reverse', label: 'Reverse', src: imgCardBack, alt: 'Card reverse — contact details', index: 23 },
+] as const;
+
+function PrintLayers({ onInspect }: { onInspect: (i: number) => void }) {
+  const [layer, setLayer] = useState(0);
+  const current = LAYERS[layer];
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <button type="button" onClick={() => onInspect(current.index)} data-cursor="view" aria-label={`View ${current.alt} full screen`} className="lg:col-span-9 relative w-full rounded-[16px] md:rounded-[24px] overflow-hidden border border-gray-800 bg-[#e9e6e1] p-6 md:p-14">
+        <span className="relative block w-full aspect-[1056/716]">
+          {LAYERS.map((l, i) => (
+            <img key={l.id} src={l.src} alt={i === layer ? l.alt : ''} aria-hidden={i !== layer} loading="lazy" className={`absolute inset-0 w-full h-full object-contain drop-shadow-2xl transition-opacity duration-500 ${i === layer ? 'opacity-100' : 'opacity-0'}`} />
+          ))}
+        </span>
+      </button>
+      <div className="lg:col-span-3 flex lg:flex-col gap-3 overflow-x-auto" role="radiogroup" aria-label="Artwork layer">
+        {LAYERS.map((l, i) => (
+          <button
+            key={l.id}
+            type="button"
+            role="radio"
+            aria-checked={layer === i}
+            onClick={() => setLayer(i)}
+            className={`shrink-0 text-left px-5 py-4 rounded-xl border font-['Rajdhani',sans-serif] font-semibold uppercase text-[12px] tracking-[0.26em] transition-colors ${layer === i ? 'border-[#50C1BA] text-white bg-white/[0.04]' : 'border-gray-800 text-gray-400 hover:border-gray-600 hover:text-white'}`}
+          >
+            <span className="text-[#50C1BA] mr-3">{String(i + 1).padStart(2, '0')}</span>{l.label}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
