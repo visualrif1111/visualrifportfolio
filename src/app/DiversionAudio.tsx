@@ -28,6 +28,14 @@ import imgLockups from "../imports/DiversionAudio-guidelines/development-p11.web
 import imgColourTests from "../imports/DiversionAudio-guidelines/colour-tests.webp";
 import imgMonogram from "../imports/DiversionAudio-guidelines/monogram-dvs-mask.png";
 
+import imgIg1 from "../imports/DiversionAudio-instagram/Dfh4JkFkWoy.webp";
+import imgIg2 from "../imports/DiversionAudio-instagram/Dg78-bjoql0.webp";
+import imgIg3 from "../imports/DiversionAudio-instagram/DgvFZS0CMtU.webp";
+import imgIg4 from "../imports/DiversionAudio-instagram/DgsdlUYiOSG.webp";
+import imgIg5 from "../imports/DiversionAudio-instagram/DgqA9zxiPSj.webp";
+import imgIg6 from "../imports/DiversionAudio-instagram/Dgfuy3qkYhR.webp";
+import imgIg7 from "../imports/DiversionAudio-instagram/DgLC_l7kYeQ.webp";
+import imgIg8 from "../imports/DiversionAudio-instagram/Df7iRE_kVMb.webp";
 import imgRectangle27 from "../imports/DiversionAudio-1/82019337c3dff09841830a3fa0ba6c5e55de196b.png";
 import imgRectangle57 from "../imports/DiversionAudio-1/3fe3922f60833b9ba1cf7cd8812a91efdf3d0bab.png";
 import imgRectangle60 from "../imports/DiversionAudio-1/ac603d58efb239aae098a5476e35281703f15329.png";
@@ -68,6 +76,18 @@ import imgRectangle77 from "../imports/DiversionAudio-4/86f2cf48fb33633411a17f7d
 import imgRectangle78 from "../imports/DiversionAudio-4/0b18d56a64a0c0bbce5021e1d603399db10c5aaa.png";
 import imgRectangle80 from "../imports/DiversionAudio-4/2279679ffd7397c799a28fac535f100bec52299d.webp";
 
+const INSTAGRAM_POSTS = [
+  { src: imgIg1, href: 'https://www.instagram.com/p/Dfh4JkFkWoy/', alt: '“With Love From The Underground” poster with the Diversion presents badge and DVS mark' },
+  { src: imgIg2, href: 'https://www.instagram.com/reel/Dg78-bjoql0/', alt: 'The illuminated Diversion sign above the crowd' },
+  { src: imgIg3, href: 'https://www.instagram.com/p/DgvFZS0CMtU/', alt: 'MC Enamie headliner card with the Diversion wordmark' },
+  { src: imgIg4, href: 'https://www.instagram.com/p/DgsdlUYiOSG/', alt: 'Uncle Dugs headliner card with the Diversion wordmark' },
+  { src: imgIg5, href: 'https://www.instagram.com/p/DgqA9zxiPSj/', alt: 'Competition winner card with the Diversion presents badge' },
+  { src: imgIg6, href: 'https://www.instagram.com/p/Dgfuy3qkYhR/', alt: 'Bluehaired Girl line-up card with the Diversion presents badge' },
+  { src: imgIg7, href: 'https://www.instagram.com/p/DgLC_l7kYeQ/', alt: 'Pinks line-up card with the Diversion presents badge' },
+  { src: imgIg8, href: 'https://www.instagram.com/p/Df7iRE_kVMb/', alt: 'Nizan line-up card with the Diversion presents badge' },
+];
+const IG_START = 25;
+
 const DIVERSION_GALLERY: GalleryImage[] = [
   { src: imgRectangle51, alt: 'Event Context 1' },
   { src: imgRectangle76, alt: 'Event Context 2' },
@@ -94,6 +114,7 @@ const DIVERSION_GALLERY: GalleryImage[] = [
   { src: imgRouteMaze, alt: 'Route B — octagonal maze emblem with a light wordmark' },
   { src: imgRouteFrame, alt: 'Route C — the framed Diversion wordmark with the DVS monogram' },
   { src: imgLockups, alt: 'Stacked lock-ups of the wordmark with the DVS and DV monograms' },
+  ...INSTAGRAM_POSTS.map(({ src, alt }) => ({ src, alt })),
 ];
 
 const ROUTES: ConceptRoute[] = [
@@ -450,6 +471,35 @@ export default function DiversionAudio() {
             }))}
           />
         </div>
+      </Section>
+
+      {/* ── In use — Instagram ── */}
+      <Section width="wide" pad="default" border="top">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 mb-10 md:mb-14">
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            <SectionHeader eyebrow="In Use" title="On Instagram" />
+            <Provenance kind="photograph">Posts by @diversion.audio, 2026</Provenance>
+          </div>
+          <FadeIn className="lg:col-span-7">
+            <div className={BODY}>
+              <p>The collective&rsquo;s own event campaign for <em>With Love From The Underground</em>: the wordmark, the &ldquo;presents&rdquo; badge and the DVS monogram carried across posters and line-up cards. Posts and photography belong to Diversion Audio.</p>
+            </div>
+          </FadeIn>
+        </div>
+        <ImageGrid
+          cols={4}
+          rounded="2xl"
+          items={INSTAGRAM_POSTS.map(({ src, alt }, i) => ({
+            src,
+            alt,
+            onClick: () => openAt(IG_START + i),
+            frameClassName: 'aspect-[4/5]',
+            imgClassName: 'w-full h-full object-cover',
+          }))}
+        />
+        <p className={`${CAPTION} mt-6`}>
+          <a href="https://www.instagram.com/diversion.audio/" target="_blank" rel="noopener noreferrer" className="hover:text-[#50C1BA] transition-colors">@diversion.audio on Instagram ↗</a>
+        </p>
       </Section>
 
       <NextProject />
