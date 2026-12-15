@@ -13,7 +13,7 @@ interface Frame {
 }
 
 /**
- * Scroll-linked crossfade from the photographed tattoo to the proposed Stage 2
+ * Scroll-linked crossfade from the photographed tattoo to the Stage 2 visualisation
  * visualisation. The page scrolls normally; only the opacity follows it.
  * Reduced motion shows the two frames side by side.
  */

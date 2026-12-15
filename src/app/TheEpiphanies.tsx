@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import '../styles/fonts.css';
 import { GalleryLightbox, type GalleryImage } from './components/GalleryLightbox';
 import { NextProject } from './components/NextProject';
@@ -16,6 +16,7 @@ import { DovesInfinity } from './components/epiphanies/DovesInfinity';
 import { SleeveComposition } from './components/epiphanies/SleeveComposition';
 import { AngleViewer } from './components/epiphanies/AngleViewer';
 import { StageTransition } from './components/epiphanies/StageTransition';
+import { ImmersiveVideo } from './components/media/ImmersiveVideo';
 import { ColourPhilosophy } from './components/epiphanies/ColourPhilosophy';
 import { ANGLES, COMPOSITE, SYMBOLS } from './data/epiphanies';
 
@@ -62,12 +63,47 @@ const GALLERY: GalleryImage[] = [
   { src: imgPhotoSide, alt: 'Photograph: the current tattoo on the shoulder, low light' },
   { src: imgDovesStage2, alt: 'Stage 2 artwork: the Doves of Infinity redrawn, bound by an infinity ribbon' },
   { src: imgTreeDoves, alt: 'Stage 2 artwork: the doves flying out of a flowering branch of the family tree' },
-  { src: imgVisForearm, alt: 'Digital visualisation (proposed Stage 2): the forearm with doves and branches, warm light' },
-  { src: imgVisSeated, alt: 'Digital visualisation (proposed Stage 2): the extended sleeve, seated' },
-  { src: imgVisProfile, alt: 'Digital visualisation (proposed Stage 2): the extended sleeve in profile' },
+  { src: imgVisForearm, alt: 'Digital visualisation (Stage 2, before tattooing): the forearm with doves and branches, warm light' },
+  { src: imgVisSeated, alt: 'Digital visualisation (Stage 2, before tattooing): the extended sleeve, seated' },
+  { src: imgVisProfile, alt: 'Digital visualisation (Stage 2, before tattooing): the extended sleeve in profile' },
   { src: COMPOSITE, alt: 'The flat Stage 1 sleeve artwork' },
 ];
 const at = (src: string) => GALLERY.findIndex(g => g.src === src);
+
+function FinalResult() {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.86, 1]);
+  const lift = useTransform(scrollYProgress, [0, 1], [60, 0]);
+  const credit = 'text-gray-200 underline decoration-white/30 underline-offset-4 hover:text-white';
+  return (
+    <div ref={ref} className="relative overflow-hidden bg-black border-t border-gray-800">
+      <img src="/epiphanies/stage-2-session-poster.webp" alt="" aria-hidden loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-35" />
+      <div className="absolute inset-0 bg-black/40" />
+      <div className="relative z-10 px-6 md:px-12 max-w-[1920px] mx-auto min-h-[100svh] py-20 md:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <FadeIn className="lg:col-span-5 order-2 lg:order-1">
+          <p className={`${LABEL} text-[#EEF0EC]/70`}>Stage 2 — on skin</p>
+          <h3 className="font-['Barlow_Semi_Condensed',sans-serif] font-medium uppercase text-[#EEF0EC] text-[40px] sm:text-[56px] md:text-[72px] leading-[0.95] tracking-[0.02em] mt-5">The final result</h3>
+          <p className={`${BODY} mt-6 max-w-xl`}>The session and the finished tattoo: the branch and the two doves carried down onto the forearm, joining the Stage 1 sleeve.</p>
+          <p className="font-['Lato',sans-serif] font-light text-[15px] leading-[1.6] text-gray-400 mt-6">
+            Tattooed by <a href="https://www.instagram.com/artofmike/" target="_blank" rel="noopener noreferrer" className={credit}>@artofmike</a> at <a href="https://www.instagram.com/inner_darkness_tattoos/" target="_blank" rel="noopener noreferrer" className={credit}>@inner_darkness_tattoos</a>.
+          </p>
+          <p className={`${LABEL} text-gray-500 mt-8`}>Video · shown without sound</p>
+        </FadeIn>
+        <motion.div style={reduce ? undefined : { scale, y: lift }} className="lg:col-span-7 order-1 lg:order-2 flex justify-center will-change-transform">
+          <ImmersiveVideo
+            sources={[{ src: '/epiphanies/stage-2-session.mp4' }]}
+            poster="/epiphanies/stage-2-session-poster.webp"
+            label="The Stage 2 tattoo session and the finished doves on the forearm"
+            className="w-full max-w-[400px] lg:max-w-none lg:w-auto lg:h-[82svh] aspect-[9/16] overflow-hidden border border-white/10 shadow-[0_40px_120px_rgba(0,0,0,0.6)]"
+            videoClassName="w-full h-full object-cover"
+          />
+        </motion.div>
+      </div>
+    </div>
+  );
+}
 
 function Chapter({ n, title, subtitle, children }: { n: string; title: React.ReactNode; subtitle?: string; children?: React.ReactNode }) {
   return (
@@ -503,7 +539,7 @@ export default function TheEpiphanies() {
           {[
             { src: COMPOSITE, alt: 'The flat Stage 1 sleeve artwork', kind: 'original' as const, title: 'Concept', note: 'The flat artwork, 2025', cls: 'w-full h-[420px] md:h-[520px] object-cover object-[50%_35%]' },
             { src: imgShoulderDark, alt: 'Digital mock-up: the sleeve from the shoulder down, low light', kind: 'mockup' as const, title: 'Digital placement', note: 'Mock-up on a 3D figure, 2025', cls: 'w-full h-[420px] md:h-[520px] object-cover object-[60%_50%]' },
-            { src: imgPhotoSeated, alt: 'Photograph: the current tattoo on the upper arm, seated in profile', kind: 'photograph' as const, title: 'On skin', note: 'Photograph — current tattoo', cls: 'w-full h-[420px] md:h-[520px] object-cover object-[70%_50%]' },
+            { src: imgPhotoSeated, alt: 'Photograph: the current tattoo on the upper arm, seated in profile', kind: 'photograph' as const, title: 'On skin', note: 'Photograph — Stage 1', cls: 'w-full h-[420px] md:h-[520px] object-cover object-[70%_50%]' },
           ].map((c, i) => (
             <FadeIn key={c.title} delay={i * 0.1}>
               <Plate src={c.src} alt={c.alt} onOpen={() => openSrc(c.src)} caption={`${String(i + 1).padStart(2, '0')} — ${c.title} · ${c.note}`} kind={c.kind} imgClassName={c.cls} />
@@ -511,8 +547,8 @@ export default function TheEpiphanies() {
           ))}
         </div>
         <FadeIn className={`${BODY} max-w-3xl mt-14 space-y-4`}>
-          <p>The photographs are shown as they appear in the Stage 2 document, under the heading <em>current tattoo</em>. They are reproduced here unaltered.</p>
-          <p className="text-gray-400">Concept and art direction by Rif. The concept document was written for the tattoo artist, inviting them to add to it; the artist&rsquo;s credit will be added once confirmed.</p>
+          <p>The Stage 1 photographs are shown as they appear in the Stage 2 document, under the heading <em>current tattoo</em>. They are reproduced here unaltered.</p>
+          <p className="text-gray-400">Concept and art direction by Rif. The concept document was written for the tattoo artist, inviting them to add to it. Tattooed by <a href="https://www.instagram.com/artofmike/" target="_blank" rel="noopener noreferrer" className="text-gray-200 underline decoration-white/30 underline-offset-4 hover:text-white">@artofmike</a> at <a href="https://www.instagram.com/inner_darkness_tattoos/" target="_blank" rel="noopener noreferrer" className="text-gray-200 underline decoration-white/30 underline-offset-4 hover:text-white">@inner_darkness_tattoos</a>.</p>
         </FadeIn>
       </Section>
 
@@ -521,13 +557,13 @@ export default function TheEpiphanies() {
         <div className="px-6 md:px-12 max-w-[1920px] mx-auto">
           <Chapter n="13" title={<>Stage 2<br /><span className="text-gray-500">A story that continues</span></>}>
             <FadeIn className={`${BODY} max-w-3xl mt-6`}>
-              <p>Stage 2 brings the doves back as new artwork and binds them to the tree. Scroll to move from the tattoo as it stands to the proposed extension.</p>
+              <p>Stage 2 brings the doves back as new artwork and binds them to the tree. Scroll to move from the Stage 1 tattoo to the visualisation that planned the extension.</p>
             </FadeIn>
           </Chapter>
         </div>
         <StageTransition
           from={{ src: imgPhotoSeated, alt: 'Photograph: the current tattoo on the upper arm', kind: 'photograph', label: 'Photograph — the current tattoo' }}
-          to={{ src: imgVisSeated, alt: 'Digital visualisation: the sleeve extended to the forearm with the Stage 2 doves', kind: 'mockup', label: 'Digital visualisation — proposed Stage 2' }}
+          to={{ src: imgVisSeated, alt: 'Digital visualisation: the sleeve extended to the forearm with the Stage 2 doves', kind: 'mockup', label: 'Digital visualisation — Stage 2 plan' }}
         />
         <div className="px-6 md:px-12 max-w-[1920px] mx-auto py-20 md:py-32">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -542,11 +578,12 @@ export default function TheEpiphanies() {
             </FadeIn>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mt-16 md:mt-24">
-            <Plate src={imgVisForearm} alt="Digital visualisation (proposed Stage 2): the forearm with doves and branches, warm light" onOpen={() => openSrc(imgVisForearm)} caption="Forearm — proposed" kind="mockup" />
-            <Plate src={imgVisProfile} alt="Digital visualisation (proposed Stage 2): the extended sleeve in profile" onOpen={() => openSrc(imgVisProfile)} caption="Full sleeve — proposed" kind="mockup" />
+            <Plate src={imgVisForearm} alt="Digital visualisation (Stage 2, before tattooing): the forearm with doves and branches, warm light" onOpen={() => openSrc(imgVisForearm)} caption="Forearm — visualisation" kind="mockup" />
+            <Plate src={imgVisProfile} alt="Digital visualisation (Stage 2, before tattooing): the extended sleeve in profile" onOpen={() => openSrc(imgVisProfile)} caption="Full sleeve — visualisation" kind="mockup" />
           </div>
-          <p className={`${LABEL} text-gray-500 mt-8`}>Stage 2 is shown as a proposed continuation.</p>
+          <p className={`${LABEL} text-gray-500 mt-8`}>The visualisations were made before the session. The finished tattoo follows.</p>
         </div>
+        <FinalResult />
       </section>
 
       {/* ── 14 · Outcome ── */}
@@ -561,7 +598,7 @@ export default function TheEpiphanies() {
       <section className="relative w-full h-[70vh] md:h-[90vh] overflow-hidden bg-black">
         <motion.img
           src={imgVisForearm}
-          alt="Digital visualisation (proposed Stage 2): the doves on the forearm in warm light"
+          alt="Digital visualisation (Stage 2, before tattooing): the doves on the forearm in warm light"
           loading="lazy"
           className="absolute inset-0 w-full h-full object-cover"
           initial={reduce ? false : { scale: 1.08, opacity: 0.4 }}
