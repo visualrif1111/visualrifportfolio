@@ -1,11 +1,13 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { useNavigate } from './navigation';
 import '../styles/fonts.css';
 import { NextProject } from './components/NextProject';
 import { FadeIn } from './components/motion/FadeIn';
+import { useReducedMotion } from './components/motion/useReducedMotion';
+import { ImmersiveVideo } from './components/media/ImmersiveVideo';
 import {
   CaseStudyShell,
   Section,
@@ -55,6 +57,43 @@ const stats = [
   { value: '2+', label: 'Years Active' },
   { value: '∞', label: 'Creative Reach' },
 ];
+
+function Showreel() {
+  const ref = React.useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const inset = useTransform(scrollYProgress, [0, 0.45], [12, 0]);
+  const radius = useTransform(scrollYProgress, [0, 0.45], [16, 0]);
+  const clipPath = useTransform([inset, radius], ([i, r]) => `inset(${i}% ${i}% ${i}% ${i}% round ${r}px)`);
+  const titleOpacity = useTransform(scrollYProgress, [0.3, 0.55, 0.85, 1], [0, 1, 1, 0.6]);
+  const titleY = useTransform(scrollYProgress, [0.3, 0.55], [30, 0]);
+
+  return (
+    <section ref={ref} aria-labelledby="jma-showreel-title" className={`relative border-t border-gray-800 ${reduce ? '' : 'h-[220vh]'}`}>
+      <div className={`${reduce ? 'relative h-[80svh] md:h-[100svh]' : 'sticky top-0 h-[100svh]'} overflow-hidden`}>
+        <motion.div style={reduce ? undefined : { clipPath }} className="absolute inset-0 will-change-[clip-path]">
+          <ImmersiveVideo
+            sources={[
+              { src: '/jma/showreel-720.mp4', media: '(max-width: 767px)' },
+              { src: '/jma/showreel-1080.mp4' },
+            ]}
+            poster="/jma/showreel-poster.webp"
+            label="JMA Customs showreel: custom clothing, chains and branded pieces in-game"
+            className="w-full h-full"
+            videoClassName="absolute inset-0 w-full h-full object-cover"
+            controlClassName="bottom-6 right-6 md:bottom-10 md:right-10"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/30 pointer-events-none" />
+        </motion.div>
+        <motion.div style={reduce ? undefined : { opacity: titleOpacity, y: titleY }} className="absolute left-6 right-20 md:left-12 bottom-8 md:bottom-14 z-10 pointer-events-none">
+          <p className="font-['Rajdhani',sans-serif] font-semibold text-[10px] md:text-[11px] tracking-[0.4em] uppercase text-[#50C1BA] mb-4">Showreel — in-game, no sound</p>
+          <h2 id="jma-showreel-title" className="font-['Barlow_Semi_Condensed',sans-serif] font-medium uppercase text-white text-[11vw] md:text-[6vw] leading-[0.92] tracking-[0.04em]">The Collection<br /><span className="text-[#50C1BA]">In Motion</span></h2>
+          <p className="font-['Lato',sans-serif] font-light text-[15px] md:text-[17px] leading-[1.6] text-gray-300 max-w-xl mt-5">Custom clothing, chains and branded pieces, worn in the city they were made for.</p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
 
 export default function JMACustoms() {
   const navigate = useNavigate();
@@ -234,6 +273,8 @@ export default function JMACustoms() {
           ))}
         </div>
       </Section>
+
+      <Showreel />
 
       {/* ── 05 · Execution — Discord CRM ── */}
       <Section id="jma-discord" pad="loose" border="top">
