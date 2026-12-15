@@ -17,3 +17,5 @@ export type { Fact } from './FactGrid';
 export { StatGrid } from './StatGrid';
 export type { Stat } from './StatGrid';
 export { VisualRifLogo, SocialLinks } from './icons';
+export { ProjectRole } from './ProjectRole';
+export type { RoleField } from './ProjectRole';
