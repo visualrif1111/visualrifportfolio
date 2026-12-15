@@ -82,7 +82,7 @@ const projects = {
     { title: "JMA CUSTOMS", img: imgRectangle21, type: "full", hover: "View Project", link: "/projects/jma-customs" },
   ],
   design3d: [
-    { title: "T H E \u00A0 \u00A0 E P I P H A N I E S", img: imgRectangle22, type: "half", hover: "Coming Soon" },
+    { title: "T H E \u00A0 \u00A0 E P I P H A N I E S", img: imgRectangle22, type: "half", hover: "View Project", link: "/projects/the-epiphanies" },
   ]
 };
 

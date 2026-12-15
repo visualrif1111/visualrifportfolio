@@ -119,12 +119,21 @@ export const PROJECTS: Project[] = [
     img: imgSunilGavaskar,
     accent: '#C9A24A',
   },
+  {
+    title: 'The Epiphanies',
+    to: '/projects/the-epiphanies',
+    category: '3d',
+    discipline: 'Illustrative Art Direction · 3D Visualisation',
+    year: '2025',
+    statement: 'A personal tattoo concept: four symbols on one tree, composed as a living canvas.',
+    img: imgEpiphanies,
+    accent: '#5E2791',
+  },
 ];
 
 export const UPCOMING: UpcomingProject[] = [
   { title: 'Trend', category: 'branding', img: imgTrend },
   { title: 'Dilchad', category: 'branding', img: imgDilchad },
-  { title: 'The Epiphanies', category: '3d', img: imgEpiphanies },
 ];
 
 export function nextProject(pathname: string): Project {
