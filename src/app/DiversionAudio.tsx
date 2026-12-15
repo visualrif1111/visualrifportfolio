@@ -5,6 +5,7 @@ import '../styles/fonts.css';
 import { GalleryLightbox, type GalleryImage } from './components/GalleryLightbox';
 import { NextProject } from './components/NextProject';
 import { FadeIn } from './components/motion/FadeIn';
+import { useReducedMotion } from './components/motion/useReducedMotion';
 import {
   CaseStudyShell,
   Section,
@@ -168,6 +169,7 @@ export default function DiversionAudio() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const openAt = (i: number) => { setLightboxIndex(i); setLightboxOpen(true); };
+  const reduceMotion = useReducedMotion();
 
   return (
     <CaseStudyShell>
@@ -180,19 +182,31 @@ export default function DiversionAudio() {
         titleLines={['Diversion Audio']}
         media={
           <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
-            <iframe
-              src="https://www.youtube.com/embed/qOugLMycEe0?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&loop=1&playlist=qOugLMycEe0"
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              title="Diversion Audio background video"
+            <video
+              key={reduceMotion ? 'still' : 'motion'}
+              src="/diversion/boomtown-garden-centre.mp4"
+              poster="/diversion/boomtown-garden-centre-poster.webp"
+              autoPlay={!reduceMotion}
+              muted
+              loop
+              playsInline
+              preload={reduceMotion ? 'none' : 'auto'}
               aria-hidden="true"
-              tabIndex={-1}
-              style={{ border: 0 }}
-              className="absolute top-1/2 left-1/2 w-[100vw] h-[56.25vw] min-h-[50vh] md:min-h-[70vh] min-w-[88.88vh] md:min-w-[124.44vh] -translate-x-1/2 -translate-y-1/2 scale-[1.2] pointer-events-none"
+              className="absolute inset-0 w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-black/40" />
           </div>
         }
-      />
+      >
+        <a
+          href="https://www.instagram.com/p/DceGcgTCJqw/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute bottom-4 right-4 md:bottom-6 md:right-8 z-30 font-['Rajdhani',sans-serif] font-semibold uppercase text-[10px] md:text-[11px] tracking-[0.28em] text-white/70 hover:text-[#50C1BA] transition-colors"
+        >
+          Video: <span className="hidden md:inline">Diversion Audio takeover, Boomtown · </span>@diversion.audio ↗
+        </a>
+      </Hero>
 
       <MetaBar
         items={[
