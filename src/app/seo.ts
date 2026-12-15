@@ -60,14 +60,14 @@ export function getProject(path: string): Project {
   return project;
 }
 
-export function projectMetadata(path: string, overrides?: { title?: string; description?: string }): Metadata {
+export function projectMetadata(path: string, overrides?: { title?: string; description?: string; image?: string }): Metadata {
   const p = getProject(path);
   return pageMetadata({
     title: overrides?.title ?? `${p.title.toUpperCase()} — ${p.discipline} Case Study | VISUALRIF`,
     description: overrides?.description ?? `${p.statement} ${p.discipline} by Arif Tariq, Digital & UX/UI Designer.`,
     path,
     type: 'article',
-    image: p.img,
+    image: overrides?.image ?? p.img,
   });
 }
 
