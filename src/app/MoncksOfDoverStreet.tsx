@@ -114,7 +114,7 @@ export default function MoncksOfDoverStreet() {
             <FadeIn>
               <div className={BODY}>
                 <p>As a Digital Designer at Verb Brands, I was tasked with designing a luxury hospitality website for Moncks Of Dover Street, a premium brasserie located in Mayfair, London. This project marked a pivotal moment in my career, allowing me to establish myself within the luxury digital design space.</p>
-                <p className="hidden md:block">The objective was to create a refined 15-page brochure website that reflected the restaurant&apos;s premium identity, heritage, and interior experience, while also functioning seamlessly for a B2C audience through features such as reservation integrations. The project was delivered within a one-month timeframe with a £12,000 production budget.</p>
+                <p className="hidden md:block">The objective was to create a refined 15-page brochure website that reflected the restaurant&apos;s premium identity, heritage, and interior experience, while also functioning seamlessly for a B2C audience through features such as reservation integrations. The project was delivered within a one-month timeframe.</p>
               </div>
             </FadeIn>
           </div>
@@ -242,7 +242,7 @@ export default function MoncksOfDoverStreet() {
           { label: 'Team collaboration', value: 'Worked closely with senior creatives and developers at Verb Brands. Brand guidelines and interior references were supplied to the agency.' },
           { label: 'Tools', value: ['Sketch', 'Adobe Creative Cloud', 'Zeplin & Jira for design handoff'] },
           { label: 'Deliverables', value: ['Brochure website design', 'Reservation journey'] },
-          { label: 'Outcome', value: 'Designed and delivered within a one-month timeframe with a £12,000 production budget.' },
+          { label: 'Outcome', value: 'Designed and delivered within a one-month timeframe.' },
         ]}
       />
 

@@ -109,7 +109,6 @@ export const experience: Experience[] = [
     description:
       "Independent studio creating bespoke 3D assets and immersive environments for the FiveM (GTA V roleplay) community.",
     highlights: [
-      "Generated over £6,000 in revenue within the first six months",
       "Built a base of 70+ recurring customers; collaborated with UK rap artists",
       "Work recognised by Rockstar Games employees",
     ],
@@ -128,7 +127,6 @@ export const experience: Experience[] = [
       "Progressed from apprentice to junior designer within a creative agency, contributing to branding, digital and print for luxury clients including Moncks of Dover Street and Bugatti.",
     highlights: [
       "Completed the Moncks of Dover Street website within one month",
-      "Following completion and sale of the project, Verb Brands generated £12,000 in revenue.",
     ],
     hard: ["Adobe Creative Cloud", "Sketch — UX/UI design", "Jira & Zeplin — design handoff"],
     soft: ["Teamwork", "Learning agility", "Accountability"],
